@@ -90,12 +90,18 @@ input,textarea{width:100%;font:inherit;padding:.7rem .9rem;border:3px solid var(
 footer{background:var(--ink);color:var(--cream);padding:3.5rem 0 5rem;border-top:6px solid var(--yel);overflow:hidden}footer .g{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 footer h3{color:var(--yel);margin-bottom:.6rem;font-size:1.2rem}footer a{text-decoration:none}footer a:hover{text-decoration:underline}footer ul{list-style:none;padding:0}footer .copy{opacity:.7;font-size:.9rem}
 .mark{font:700 clamp(3rem,13.5vw,11rem) var(--f);text-transform:uppercase;color:var(--red);line-height:.9;margin:2.5rem 0 1rem;white-space:nowrap;text-shadow:4px 4px 0 #000}
+<<<<<<< HEAD
 .fab{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:.6rem;z-index:40}
 .fab a,.fab button{width:54px;height:54px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:1.5rem;cursor:pointer;background:#25D366;text-decoration:none;box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
 #top{background:var(--yel);opacity:0;pointer-events:none;transition:opacity .2s}#top.show{opacity:1;pointer-events:auto}
 .mbar{display:none}@media(max-width:700px){.mbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:10px;z-index:45;background:var(--paper);border:3px solid var(--ink);border-radius:99px;box-shadow:var(--sh);overflow:hidden}
 .mbar a{text-align:center;padding:.7rem .2rem;font:600 1rem var(--f);text-transform:uppercase;text-decoration:none;border-right:2px solid var(--ink)}.mbar a:last-child{border:0;background:#25D366}.mbar a:first-child{background:var(--red);color:var(--cream)}
 .fab{bottom:84px}.fab a{display:none}footer{padding-bottom:7rem}}
+=======
+.mbar{display:none}@media(max-width:700px){.mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:10px;right:10px;bottom:10px;z-index:45;background:var(--paper);border:3px solid var(--ink);border-radius:99px;box-shadow:var(--sh);overflow:hidden}
+.mbar a{text-align:center;padding:.7rem .2rem;font:600 1rem var(--f);text-transform:uppercase;text-decoration:none;border-right:2px solid var(--ink)}.mbar a:last-child{border:0}.mbar a:first-child{background:var(--red);color:var(--cream)}
+footer{padding-bottom:7rem}}
+>>>>>>> e2612c4 (Update DIP N Sticks website)
 .nf{min-height:70vh;display:grid;place-items:center;text-align:center;padding:3rem 0}.nf h1{font-size:clamp(6rem,25vw,14rem);color:var(--red);text-shadow:6px 6px 0 var(--ink)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -118,7 +124,11 @@ header.top{padding:8px 0}.bar{height:58px;border-width:2.5px}.brand{font-size:1.
 .chips{top:70px;margin-inline:-4%;padding:.7rem 4%}
 .mh h1{font-size:5.2rem}.mh p{font-size:1.1rem}.mh .wrap{align-items:flex-start;flex-direction:column;gap:.6rem}
 .mtx h2{font-size:1.9rem;margin-bottom:.5rem}.mrow{font-size:1.08rem;padding:.35rem 0}.mrow b{font-size:1.7rem}
+<<<<<<< HEAD
 .mark{font-size:14.5vw}.fab{bottom:calc(86px + env(safe-area-inset-bottom))}
+=======
+.mark{font-size:14.5vw}
+>>>>>>> e2612c4 (Update DIP N Sticks website)
 .mbar{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom))}.mbar a{padding:.9rem .2rem;font-size:1.1rem}
 .stars label{font-size:2.8rem;padding:0 .1rem}input,textarea{font-size:16px}
 .steps li:nth-child(2){transform:none}.card .pic{height:180px}
@@ -149,7 +159,11 @@ footer a:hover{color:var(--yel);text-decoration:none}footer .btn:hover{color:var
 /* icons */
 .ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 footer h3 .ic{margin-right:.45rem;vertical-align:-.12em;color:var(--red);stroke-width:2.6}
+<<<<<<< HEAD
 .fab .ic{width:26px;height:26px}.mbar a{display:flex;flex-direction:column;align-items:center;gap:.1rem}.mbar .ic{width:22px;height:22px}
+=======
+.mbar a{display:flex;flex-direction:column;align-items:center;gap:.1rem}.mbar .ic{width:22px;height:22px}
+>>>>>>> e2612c4 (Update DIP N Sticks website)
 ol.pol>li{position:relative;padding-top:1.4rem}.pi{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--yel);border:3px solid var(--ink);margin-bottom:.8rem;box-shadow:3px 3px 0 var(--ink)}.pi .ic{width:26px;height:26px;color:var(--ink)}
 footer{border-top:6px solid var(--yel)}
 /* footer mascot: in normal flow, no overlap */

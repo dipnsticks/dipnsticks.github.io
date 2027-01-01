@@ -73,8 +73,13 @@ def layout(slug,title,desc,body,h1=None):
 <div><h3><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Hours</h3><p>Sat–Sun: 11 AM–10 PM<br>Mon–Thu: 1 PM–10 PM<br>Fri: 3 PM–9 PM</p></div>
 <div><h3><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Explore</h3><ul>{n}</ul></div>{f'<div><h3>Follow</h3><ul>{soc}</ul></div>' if soc else ''}</div>
 <p class="copy">© DIP N’ STICKS, . All rights reserved.</p></div></footer>
+<<<<<<< HEAD
 <nav class="mbar" aria-label="Quick actions"><a href="tel:{PHONE_TEL}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call</a><a href="menu.html"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Menu</a><a href="{DIR}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Map</a><a href="https://wa.me/{WA}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Chat</a></nav>
 <div class="fab"><button id="top" aria-label="Back to top"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button><a href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></a></div>
+=======
+<nav class="mbar" aria-label="Quick actions"><a href="tel:{PHONE_TEL}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call</a><a href="menu.html"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Menu</a><a href="{DIR}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Map</a></nav>
+
+>>>>>>> e2612c4 (Update DIP N Sticks website)
 <script src="js/config.js"></script><script src="js/site.js"></script>{EXTRA.get(slug,"")}</body></html>'''
 EXTRA={"menu":'<script src="js/menu.js"></script>',"reviews":'<script src="js/reviews.js"></script>'}
 def head(t,s): return f'<div class="page-h"><div class="wrap"><h1>{t}</h1><p class="sub">{s}</p></div></div>'

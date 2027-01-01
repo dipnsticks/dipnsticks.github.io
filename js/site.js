@@ -1,8 +1,11 @@
 (()=>{const $=(s,r=document)=>r.querySelector(s);
 const nav=$('#nav'),bg=$('#burger');
 bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.textContent=o?'✕':'☰'});
+<<<<<<< HEAD
 const t=$('#top');addEventListener('scroll',()=>t.classList.toggle('show',scrollY>500),{passive:true});
 t.addEventListener('click',()=>scrollTo({top:0}));
+=======
+>>>>>>> e2612c4 (Update DIP N Sticks website)
 // Opening hours: Pakistan time (Asia/Karachi)
 const H=[[11,22],[13,22],[13,22],[13,22],[13,22],[15,21],[11,22]]; // Sun..Sat
 function now(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Karachi',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
