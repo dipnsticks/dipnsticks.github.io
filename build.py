@@ -41,13 +41,14 @@ def layout(slug,title,desc,body,h1=None):
     n="".join(f'<li><a href="{s}.html"{" aria-current=\"page\"" if s==slug else ""}>{t}</a></li>' for s,t in PAGES)
     soc="".join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{e(k)}</a></li>' for k,u in SOCIAL.items())
     ld='<script type="application/ld+json">{"@context":"https://schema.org","@type":"FastFoodRestaurant","name":"DIP N’ STICKS","telephone":"%s","address":{"@type":"PostalAddress","streetAddress":"Near Bonanza, City Center","addressLocality":"Qamber","addressRegion":"KPK","addressCountry":"PK"},"geo":{"@type":"GeoCoordinates","latitude":34.760967,"longitude":72.320128},"openingHours":["Sa-Su 11:00-22:00","Mo-Th 13:00-22:00","Fr 15:00-21:00"]}</script>'%PHONE_TEL if slug=="index" else ""
+    extra_head='<link rel="stylesheet" href="css/find-us.css">' if slug=="location" else ""
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="theme-color" content="#C8171C">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="assets/images/logo.webp">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/icons/favicon-32.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800&family=Oswald:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css">{ld}</head><body>
+<link rel="stylesheet" href="css/style.css">{extra_head}{ld}</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
@@ -76,7 +77,7 @@ def layout(slug,title,desc,body,h1=None):
 <nav class="mbar" aria-label="Quick actions"><a href="tel:{PHONE_TEL}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call</a><a href="menu.html"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Menu</a><a href="{DIR}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Map</a></nav>
 
 <script src="js/config.js"></script><script src="js/site.js"></script>{EXTRA.get(slug,"")}</body></html>'''
-EXTRA={"menu":'<script src="js/menu.js"></script>',"reviews":'<script src="js/reviews.js"></script>'}
+EXTRA={"menu":'<script src="js/menu.js"></script>',"reviews":'<script src="js/reviews.js"></script>',"location":'<script src="js/map-config.js"></script><script src="js/find-us-map.js"></script>'}
 def head(t,s): return f'<div class="page-h"><div class="wrap"><h1>{t}</h1><p class="sub">{s}</p></div></div>'
 pages={}
 feat="".join(card(c,i,it) for c,i,it in MENU[:4])
@@ -106,7 +107,13 @@ pages["reviews"]=("Reviews — DIP N’ STICKS","Read what customers say about D
 <div><label for="comment">Your review</label><textarea id="comment" name="comment" rows="5" maxlength="600" required></textarea><div class="err" id="e-comment" role="alert"></div></div>
 <button class="btn red" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Submit review</button><p id="msg" role="status"></p></form></div></div></section>''')
 pages["policies"]=("Policies — DIP N’ STICKS","Order, quality, refund and allergy policies at DIP N’ STICKS.",head("Policies","Simple rules so everyone gets a fair, fast fix.")+f'<section><div class="wrap"><ol class="pol">{"".join(f'<li class=card><span class="pi"><svg class="ic" aria-hidden="true"><use href="#i-{k}"/></svg></span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for (t,d),k in zip(POL,["check","alert","ban","box","ban","zap","clock","alert","card","heart"]))}</ol></div></section>')
-pages["location"]=("Location & Hours — DIP N’ STICKS Swat","Find DIP N’ STICKS near Bonanza, City Center Qamber, Swat. Address, phone, opening hours and directions.",head("Location","Near Bonanza, City Center Qamber, Swat.")+f'''<section><div class="wrap two"><div class="map"><iframe title="DIP N’ STICKS location on Google Maps" src="{MAP}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
-<div><h2>Visit us</h2><p class="sub">{e(ADDRESS_LOC)}</p><p style="margin:.8rem 0"><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></p><p class="badge open-now">Checking…</p>{hours_tbl()}<p style="margin-top:1.2rem;display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn red" href="{DIR}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a><a class="btn" href="tel:{PHONE_TEL}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call now</a></p></div></div></section>''')
+pages["location"]=("Location & Hours — DIP N’ STICKS Swat","Find DIP N’ STICKS near Bonanza, City Center Qamber, Swat. Address, phone, opening hours and directions.",head("Location","Near Bonanza, City Center Qamber, Swat.")+f'''<section class="fu" id="find-us" aria-labelledby="fu-title">
+<div class="fu-wrap"><div class="fu-card"><h2 id="fu-title">Find us</h2><h3 data-fu="name"></h3><address data-fu="address"></address>
+<div class="fu-actions"><a class="fu-btn" data-fu="link" target="_blank" rel="noopener noreferrer">Get Directions</a><a class="fu-phone" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a></div>
+<p class="fu-note">Tap the red pin to open Google Maps. The drawing is illustrative, not to scale.</p></div>
+<div class="fu-map"><svg id="fu-svg" role="group" aria-label="Illustrated map showing our shop"></svg></div></div>
+</section>
+<section class="fu-info"><div class="wrap two"><div><div class="sh"><h2>Opening hours</h2></div>{hours_tbl()}</div>
+<div><div class="sh"><h2>Call before visiting</h2></div><p class="badge open-now">Checking…</p><p class="sub">Hours are local to Swat. Please call to confirm before visiting.</p><a class="btn red" href="tel:{PHONE_TEL}">Call DIP N’ STICKS</a></div></div></section>''')
 for s,(t,d,b) in pages.items(): open(f"{s}.html","w",encoding="utf-8").write(layout(s,t,d,b))
 open("404.html","w",encoding="utf-8").write(layout("404","Page not found — DIP N’ STICKS","Page not found.",'<section class="nf"><div class="wrap"><h1>404</h1><h2>This stick came off.</h2><p class="sub" style="margin:1rem auto 1.5rem">We couldn’t find that page.</p><a class="btn" href="index.html">Back to home</a> <a class="btn red" href="menu.html">See the menu</a></div></section>').replace('href="index.html"','href="/index.html"').replace('href="css/','href="/css/').replace('href="assets/','href="/assets/').replace('src="assets/','src="/assets/').replace('src="js/','src="/js/'))
