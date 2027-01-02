@@ -199,6 +199,38 @@
     white-space: pre-line;
 }
 
+#dns-chat-root .dns-chat-loading {
+    display: grid;
+    gap: 9px;
+    min-width: 180px;
+    color: #625a54;
+    font-size: 12px;
+}
+
+#dns-chat-root .dns-chat-loading-track {
+    display: block;
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #f0dfc8;
+}
+
+#dns-chat-root .dns-chat-loading-bar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #f1ab0a, #c8171c);
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: dns-chat-loading-progress 2s linear forwards;
+}
+
+@keyframes dns-chat-loading-progress {
+    to { transform: scaleX(1); }
+}
+
 #dns-chat-root .dns-chat-bot {
     align-self: flex-start;
     background: #fff;
@@ -442,6 +474,10 @@
         transition: none !important;
         animation: none !important;
     }
+
+    #dns-chat-root .dns-chat-loading-bar {
+        transform: scaleX(1);
+    }
 }
 
 #dns-chat-root .dns-chat-window {
@@ -660,6 +696,11 @@
     border-color: #c8171c;
     background: #fff5e8;
     box-shadow: 0 4px 10px rgba(49, 34, 24, 0.08);
+}
+
+#dns-chat-root .dns-chat-suggestion:disabled {
+    cursor: wait;
+    opacity: 0.65;
 }
 
 @media (max-width: 480px) {

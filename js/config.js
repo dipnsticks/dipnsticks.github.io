@@ -1,3 +1,4 @@
-// Optional: paste your Google Apps Script web-app URL here to share reviews between ALL visitors (see README).
-// Leave empty to save reviews in this browser only.
-window.DNS={reviewsUrl:""};
+window.DNS={
+  supabaseUrl:"https://uvgszlvmqfikzvewjmqe.supabase.co",
+  supabaseKey:"sb_publishable_8Vvve6INRqq0O3QjTVTlXw_C6155XL5"
+};

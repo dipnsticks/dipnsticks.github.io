@@ -41,7 +41,8 @@ def layout(slug,title,desc,body,h1=None):
     n="".join(f'<li><a href="{s}.html"{" aria-current=\"page\"" if s==slug else ""}>{t}</a></li>' for s,t in PAGES)
     soc="".join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{e(k)}</a></li>' for k,u in SOCIAL.items())
     ld='<script type="application/ld+json">{"@context":"https://schema.org","@type":"FastFoodRestaurant","name":"DIP N’ STICKS","telephone":"%s","address":{"@type":"PostalAddress","streetAddress":"Near Bonanza, City Center","addressLocality":"Qamber","addressRegion":"KPK","addressCountry":"PK"},"geo":{"@type":"GeoCoordinates","latitude":34.760967,"longitude":72.320128},"openingHours":["Sa-Su 11:00-22:00","Mo-Th 13:00-22:00","Fr 15:00-21:00"]}</script>'%PHONE_TEL if slug=="index" else ""
-    extra_head='<link rel="stylesheet" href="css/find-us.css">' if slug=="location" else ""
+    extra_head=('<link rel="stylesheet" href="css/find-us.css">' if slug=="location" else "")+('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap">' if slug=="reviews" else "")
+    main_class=' class="reviews-page"' if slug=="reviews" else ""
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="theme-color" content="#C8171C">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="assets/images/logo.webp">
@@ -68,7 +69,7 @@ def layout(slug,title,desc,body,h1=None):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar"><a class="brand" href="index.html" aria-label="DIP N’ STICKS home"><img src="assets/images/logo.webp" alt="" width="46" height="46">Dip N’ Sticks</a><div class="sp"></div>
 <nav id="nav" aria-label="Main"><ul>{n}</ul></nav><a class="btn red hide-m" href="tel:{PHONE_TEL}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call us</a><button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu">☰</button></div></header>
-<main id="main">{body}</main>
+<main id="main"{main_class}>{body}</main>
 <footer><div class="wrap"><div class="g"><div class="fb"><img class="fmas" src="assets/images/logo.webp" alt="" width="96" height="96" decoding="async"><h3>DIP N’ STICKS</h3><p>Crunch • Dip • Stick.<br>Fast food, cooked fresh.</p><p class="fa"><a class="btn" href="tel:{PHONE_TEL}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call</a><a class="btn red" href="{DIR}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Directions</a></p></div>
 <div><h3><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Visit</h3><p>{e(ADDRESS)}</p><p><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></p></div>
 <div><h3><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Hours</h3><p>Sat–Sun: 11 AM–10 PM<br>Mon–Thu: 1 PM–10 PM<br>Fri: 3 PM–9 PM</p></div>
@@ -78,7 +79,9 @@ def layout(slug,title,desc,body,h1=None):
 
 <script src="js/config.js"></script><script src="js/site.js"></script>{EXTRA.get(slug,"")}</body></html>'''
 EXTRA={"menu":'<script src="js/menu.js"></script>',"reviews":'<script src="js/reviews.js"></script>',"location":'<script src="js/map-config.js"></script><script src="js/find-us-map.js"></script>'}
-def head(t,s): return f'<div class="page-h"><div class="wrap"><h1>{t}</h1><p class="sub">{s}</p></div></div>'
+def head(t,s):
+    kicker={"About":"DIP N’ STICKS · OUR STORY","Upcoming":"DIP N’ STICKS · WHAT’S NEXT","Policies":"DIP N’ STICKS · GOOD TO KNOW","Location":"DIP N’ STICKS · VISIT US IN SWAT"}[t]
+    return f'<div class="page-h"><div class="wrap"><p class="page-kicker">{kicker}</p><h1>{t}</h1><p class="sub">{s}</p></div></div>'
 pages={}
 feat="".join(card(c,i,it) for c,i,it in MENU[:4])
 words="".join('<span>Crunch</span><span>•</span><span>Dip</span><span>•</span><span>Stick</span><span>•</span>' for _ in range(6))
@@ -101,11 +104,20 @@ pages["about"]=("About — DIP N’ STICKS","The story and concept behind DIP N�
 <section class="band"><div class="wrap"><h2>The brand</h2><div class="hl"><div><h3>Playful</h3><p>Our smiling potato chef sets the tone: friendly, relaxed, hungry.</p></div><div><h3>Bold</h3><p>Red, yellow and cream, loud like the food.</p></div><div><h3>Simple</h3><p>A short menu done properly, with clear prices.</p></div></div></div></section>''')
 up=("".join(f'<article class="card"><h3>{e(u["name"])}</h3><p>{e(u["desc"])}</p><p><b>{e(u["when"])}</b></p></article>' for u in UPCOMING) or f'<div class="empty"><img src="assets/images/logo.webp" alt="" width="110" height="110"><h3>Nothing announced yet</h3><p>New menu items will be announced here first. Call us on <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> or check back soon.</p></div>')
 pages["upcoming"]=("Upcoming — DIP N’ STICKS","Coming-soon products and new menu announcements from DIP N’ STICKS.",head("Upcoming","New products and menu announcements.")+f'<section><div class="wrap"><div class="grid">{up}</div></div></section>')
-pages["reviews"]=("Reviews — DIP N’ STICKS","Read what customers say about DIP N’ STICKS and share your own review.",head("Reviews","Tell us how we did.")+'''<section><div class="wrap two"><div><h2>Customer reviews</h2><div id="sum" aria-live="polite"></div><div id="list" aria-live="polite"><p>Loading reviews…</p></div></div>
-<div><h2>Write a review</h2><form class="rv card" id="rv" novalidate><div><label for="name">Your name</label><input id="name" name="name" maxlength="40" autocomplete="name" required><div class="err" id="e-name" role="alert"></div></div>
-<fieldset class="stars"><legend><b>Rating</b></legend>'''+"".join(f'<input type="radio" name="rating" id="s{i}" value="{i}"><label for="s{i}" title="{i} star{"s" if i>1 else ""}"><span class="sr" hidden>{i} stars</span>★</label>' for i in range(1,6))+'''</fieldset><div class="err" id="e-rating" role="alert"></div>
-<div><label for="comment">Your review</label><textarea id="comment" name="comment" rows="5" maxlength="600" required></textarea><div class="err" id="e-comment" role="alert"></div></div>
-<button class="btn red" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Submit review</button><p id="msg" role="status"></p></form></div></div></section>''')
+pages["reviews"]=("Reviews — DIP N’ STICKS","Read what customers say about DIP N’ STICKS and share your own review.",'''<section class="reviews-hero" aria-labelledby="reviews-title"><div class="wrap"><p class="reviews-kicker">DIP N’ STICKS · THE PEOPLE HAVE SPOKEN</p><h1 id="reviews-title">REVIEWS</h1><p>Real bites. Real words. Add yours to the mix.</p></div></section>
+<section class="reviews-content" aria-label="Customer reviews"><div class="wrap reviews-layout">
+<div class="reviews-sidebar">
+<section class="review-panel summary-panel" aria-labelledby="summary-heading"><h2 id="summary-heading">The good stuff</h2><div id="summary" aria-live="polite"><p>Loading shared reviews…</p></div></section>
+<section class="review-panel form-panel" aria-labelledby="form-heading"><h2 id="form-heading">Leave a review</h2>
+<form class="review-form" id="rv" novalidate>
+<div><label for="review-name">Your name</label><input id="review-name" name="name" maxlength="80" autocomplete="name" required aria-describedby="e-name"><div class="err" id="e-name" role="alert"></div></div>
+<fieldset class="stars" aria-describedby="e-rating"><legend>Your rating</legend>'''+"".join(f'<input type="radio" name="rating" id="s{i}" value="{i}" aria-label="{i} star{"s" if i>1 else ""}"><label for="s{i}" title="{i} star{"s" if i>1 else ""}">★</label>' for i in range(1,6))+'''</fieldset><div class="err" id="e-rating" role="alert"></div>
+<div><label for="review-comment">Your review</label><textarea id="review-comment" name="comment" rows="5" maxlength="1000" required aria-describedby="e-comment"></textarea><div class="err" id="e-comment" role="alert"></div></div>
+<div class="honeypot" aria-hidden="true"><label for="review-website">Leave this field empty</label><input id="review-website" name="website" tabindex="-1" autocomplete="off"></div>
+<button class="btn post-review" type="submit">Post review</button><p id="msg" role="status" aria-live="polite"></p></form></section>
+</div>
+<div class="reviews-list-panel"><div class="reviews-list-head"><h2>Fresh from the table</h2><p id="load-status" role="status" aria-live="polite">Loading shared reviews…</p></div><div id="list"></div><div id="pagination" class="review-pagination" role="navigation" aria-label="Review pages" hidden></div></div>
+</div></section>''')
 pages["policies"]=("Policies — DIP N’ STICKS","Order, quality, refund and allergy policies at DIP N’ STICKS.",head("Policies","Simple rules so everyone gets a fair, fast fix.")+f'<section><div class="wrap"><ol class="pol">{"".join(f'<li class=card><span class="pi"><svg class="ic" aria-hidden="true"><use href="#i-{k}"/></svg></span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for (t,d),k in zip(POL,["check","alert","ban","box","ban","zap","clock","alert","card","heart"]))}</ol></div></section>')
 pages["location"]=("Location & Hours — DIP N’ STICKS Swat","Find DIP N’ STICKS near Bonanza, City Center Qamber, Swat. Address, phone, opening hours and directions.",head("Location","Near Bonanza, City Center Qamber, Swat.")+f'''<section class="fu" id="find-us" aria-labelledby="fu-title">
 <div class="fu-wrap"><div class="fu-card"><h2 id="fu-title">Find us</h2><h3 data-fu="name"></h3><address data-fu="address"></address>

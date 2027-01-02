@@ -584,7 +584,30 @@
     // SEND MESSAGE
     // =====================================
 
-    function sendMessage(message) {
+    function addLoadingMessage() {
+
+        const loading = document.createElement("div");
+        loading.className = "dns-chat-message dns-chat-bot dns-chat-loading";
+        loading.setAttribute("role", "status");
+
+        const label = document.createElement("span");
+        label.textContent = "Preparing your answer…";
+
+        const track = document.createElement("span");
+        track.className = "dns-chat-loading-track";
+        track.setAttribute("aria-hidden", "true");
+
+        const bar = document.createElement("span");
+        bar.className = "dns-chat-loading-bar";
+        track.appendChild(bar);
+        loading.append(label, track);
+        messages.appendChild(loading);
+        messages.scrollTop = messages.scrollHeight;
+
+        return loading;
+    }
+
+    function sendMessage(message, responseDelay = 350) {
 
         const cleanMessage = message.trim();
 
@@ -597,20 +620,33 @@
         addMessage(cleanMessage, "user");
 
         const response = getResponse(cleanMessage);
+        const loading = responseDelay > 350 ? addLoadingMessage() : null;
 
-        // Small delay for natural interaction
+        if (loading) {
+            suggestions.forEach(button => {
+                button.disabled = true;
+            });
+        }
+
         window.setTimeout(() => {
 
+            loading?.remove();
             addMessage(response.text, "bot", response);
 
-        }, 350);
+            if (loading) {
+                suggestions.forEach(button => {
+                    button.disabled = false;
+                });
+            }
+
+        }, responseDelay);
 
     }
 
 
     suggestions.forEach(button => {
         button.addEventListener("click", () => {
-            sendMessage(button.dataset.message);
+            sendMessage(button.dataset.message, 2000);
         });
     });
 
